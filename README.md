@@ -300,11 +300,12 @@ See [reports/TESTING_REPORT.md](reports/TESTING_REPORT.md) for complete test log
 
 ---
 
-## Author & Attribution
 
-**Ahmed Mohamed Refaat**
-- GitHub: [https://github.com/ahmedmohamedrefaat1](https://github.com/ahmedmohamedrefaat1)
-- LinkedIn: [https://www.linkedin.com/in/ahmedmohamedrefaat1/](https://www.linkedin.com/in/ahmedmohamedrefaat1/)
+## Author & Contact
+
+**Ahmed Mohamed Refaat** ·
+[LinkedIn](https://www.linkedin.com/in/ahmedmohamedrefaat1/) ·
+[GitHub](https://github.com/ahmedmohamedrefaat1)
 
 *Third-party libraries:*
 - **FreeGLUT 3.0.0** (X-Consortium / MIT-style license)

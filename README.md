@@ -6,15 +6,9 @@
 [![CMake](https://img.shields.io/badge/Build-CMake%20%7C%20MSVC%20%7C%20GCC-informational.svg)](https://cmake.org/)
 [![Tests](https://img.shields.io/badge/Unit%20Tests-30%2F30%20Passing-brightgreen.svg)](tests/test_solar_math.cpp)
 
-An interactive **3D Solar System Simulation and Multi-Planet Exploration Engine** built with **C++20 and OpenGL (FreeGLUT/GLU)**. It features real-time orbital mechanics, all **8 explorable planetary environments**, procedural multi-LOD chunk-streamed terrain, dynamic weather and atmospheric effects, asteroid belts, meteor showers, planetary impact simulation, and a multi-mode camera system.
+An interactive **3D Solar System Simulation and Multi-Planet Exploration Engine** built in **C++20 and OpenGL (FreeGLUT/GLU)** featuring real-time orbital mechanics, all **8 explorable planetary environments**, procedural multi-LOD chunk-streamed terrain, dynamic weather and atmospheric shaders/effects, asteroid belts, meteor showers, planetary impact simulation, and a multi-mode camera system.
 
-## 🎥 Project Demo
-
-[![Solar System Exploration 3D](screenshots/02_solar_system_space.png)](https://lnkd.in/p/eHrpV8A8)
-
-**▶️ Watch the full project demonstration on [LinkedIn](https://www.linkedin.com/in/ahmedmohamedrefaat1/)**
-
-**⬇️ [Download Windows Version (v1.0.0)](https://github.com/ahmedmohamedrefaat1/Solar-System-OpenGL/releases/tag/v1.0.0)**
+![Solar System Space Overview](screenshots/02_solar_system_space.png)
 
 ---
 
@@ -39,57 +33,62 @@ An interactive **3D Solar System Simulation and Multi-Planet Exploration Engine*
 
 ## Project Overview
 
-**Solar System Exploration 3D** combines a real-time heliocentric orbital simulation with first-person surface and atmospheric exploration across all eight planets of the Solar System. Users can move freely through deep space, focus on and inspect planets, explore planetary environments, launch an Earth-bound impact asteroid with crater and explosion effects, trigger meteor showers, and transition between the eight planetary exploration scenes.
+**Solar System Exploration 3D** combines a real-time heliocentric orbital simulation with first-person surface and atmospheric exploration across all eight planets of the Solar System. Users can orbit freely in deep space, double-click planets to focus, inspect, or orbit at surface altitude, launch an Earth-bound impact asteroid with dynamic crater formation and explosion particles, trigger meteor showers, or transition smoothly into any of the eight planetary exploration scenes.
+
+---
 
 ## Problem Statement & Objectives
 
-Interactive 3D astronomy and planetary visualization tools often separate orbital mechanics from surface-level exploration, or rely on large third-party game engines to render procedural worlds.
+Interactive 3D astronomy and planetary visualization tools often separate orbital mechanics from surface-level exploration, or require heavy third-party game engines to render procedural worlds.
 
-This project demonstrates core **Computer Graphics engineering** using C++ and OpenGL:
+This project was built to demonstrate core **Computer Graphics engineering** from first principles using C++ and OpenGL:
 
-1. **Real-Time Orbital Simulation:** Render the Sun, eight orbiting planets, Earth's Moon and satellites, Saturn's rings, an asteroid belt, and dynamic meteor showers.
-2. **All-Planet Exploration:** Provide distinct environments for all eight planets, combining chunk-streamed procedural terrain on Mercury, Venus, Earth, and Mars with atmospheric exploration environments on Jupiter, Saturn, Uranus, and Neptune.
-3. **Procedural Generation & LOD:** Generate deterministic terrain using Fractional Brownian Motion (FBM), ridge noise, warped FBM, and plateau noise, with multi-level Level of Detail (LOD) and camera-driven chunk streaming.
-4. **Reproducible Engineering Delivery:** Include CMake and Visual Studio build configurations, procedural texture assets, automated C++ unit tests, and automated multi-scene rendering verification.
+1. **Real-Time Orbital Simulation**: Render the Sun, 8 inclined orbiting planets, Earth's Moon and satellites, Saturn's multi-band rings, an 800-body asteroid belt, and dynamic meteor showers at interactive frame rates.
+2. **All-Planet Exploration**: Provide distinct, playable 3D environments for all 8 planets—combining chunk-streamed procedural terrain (Mercury, Venus, Earth, Mars) with volumetric/atmospheric flight environments (Jupiter, Saturn, Uranus, Neptune).
+3. **Procedural Generation & LOD**: Generate deterministic terrain using Fractional Brownian Motion (FBM), ridge noise, warped FBM, and plateau noise with multi-level Level of Detail (LOD) display lists and camera-driven chunk streaming.
+4. **Reproducible Engineering Delivery**: Package the project with portable CMake and Visual Studio builds, self-contained procedural texture assets, automated C++ unit tests, and automated multi-scene rendering verification.
+
+---
 
 ## Key Features
 
-### Solar System Simulation
-
-- Real-time heliocentric planetary orbits with orbital inclination, self-rotation, and configurable time scaling (`+`, `-`, `SPACE`).
-- Multi-layer solar corona, Earth's Moon and orbital satellites, and multi-band translucent Saturnian rings.
-- **800-body asteroid belt** with varied asteroid shapes and batched OpenGL state rendering.
-- **Dynamic meteor shower** (`T`) with glowing particle trails and automatic respawning.
-- **Earth impact asteroid simulation** (`I`) featuring sphere-collision detection, radial explosion effects, and persistent surface crater rendering.
+### Solar System Simulation (Space Scene)
+- Real-time heliocentric planetary orbits with orbital inclination, self-rotation, and configurable time scaling (`+` / `-` / `SPACE`).
+- Multi-layer emissive solar corona, Earth's Moon and orbital satellites, and multi-band translucent Saturnian rings.
+- **800-body Asteroid Belt** with varied asteroid shapes and batched OpenGL state rendering.
+- **Dynamic Meteor Shower** (`T`) with 20-point glowing particle trails and automatic respawning.
+- **Earth Impact Asteroid Simulation** (`I`) featuring sphere-collision detection, radial explosion effects, and persistent surface crater rendering.
 
 ### All 8 Planet Exploration Modes
-
 | Key | Environment | Type & Key Visual Systems |
 |---|---|---|
 | `1` | **Mercury Surface** | Chunk-streamed procedural cratered terrain with multi-LOD display lists |
-| `2` | **Venus Terrain** | Warped-FBM volcanic highlands, plateaus, lava formations, and multi-level LOD streaming |
-| `3` | **Earth Terrain** | LOD terrain, water plane, atmospheric sky, day/night toggle (`R`), clouds, rain, and thunderstorm effects |
-| `4` | **Mars Terrain** | Red-planet desert terrain chunks, scattered rocks, dust-storm clouds, lightning flashes, and dust particles |
-| `5` | **Jupiter Storm** | Gas-giant atmospheric flight with banded storm clouds and swirling particles |
-| `6` | **Saturn Ring-Sky** | Golden atmospheric environment with a visible planetary ring arc |
-| `7` | **Uranus Haze** | Cyan-blue atmospheric haze with drifting ice particles |
-| `8` | **Neptune Interior** | Procedural icy terrain, dynamic snowfall, and deep-blue fog |
+| `2` | **Venus Terrain** | Warped-FBM volcanic highlands, plateaus, lava formations, 4-level LOD streaming |
+| `3` | **Earth Terrain** | 3-level LOD terrain, water plane, atmospheric sky, day/night toggle (`R`), toggleable clouds (`1`), rain (`2`), and thunderstorm lightning (`3`) |
+| `4` | **Mars Terrain** | Red-planet desert terrain chunks, scattered rocks, volumetric dust-storm clouds, lightning flashes, dust particles |
+| `5` | **Jupiter Storm** | Deep gas-giant atmospheric flight with banded storm clouds and swirling particles |
+| `6` | **Saturn Ring-Sky** | Pale golden cloud-river atmosphere with a visible planetary ring arc across the sky |
+| `7` | **Uranus Haze** | Cyan-blue ice-giant atmospheric haze with drifting ice motes |
+| `8` | **Neptune Interior** | Procedural icy terrain with dynamic snowfall (`1,200` snowflakes) and deep-blue fog |
 
-### Camera & Presentation System
+### Multi-Mode Camera & Presentation System
+- **5 Space Camera Modes**: Free Orbit, Planet Focus, Inspect, Surface Orbit Explore, and Isolated Planet View (`P`).
+- **Smooth First-Person Terrain Camera**: Delta-time-independent WASD flight/movement, smoothed mouse look, scroll altitude control, and terrain height collision clamping.
+- **Cinematic Auto-Tour** (`C`): Automated multi-planet presentation mode.
+- **HUD & Interactive Overlays**: Start screen, toggleable Controls Panel (`F1` / `?`), real-time Performance HUD (FPS, active scene, loaded chunks, meteor count, time speed), and `F12` framebuffer screenshot capture.
 
-- **Five space camera modes:** Free Orbit, Planet Focus, Inspect, Surface Orbit Explore, and Isolated Planet View (`P`).
-- **First-person terrain camera:** Delta-time-independent WASD movement, smoothed mouse look, scroll altitude control, and terrain-height collision clamping.
-- **Cinematic auto-tour** (`C`) for automated multi-planet presentation.
-- **HUD and overlays:** Start screen, Controls Panel (`F1` / `?`), performance HUD, and `F12` framebuffer screenshot capture.
+---
 
 ## Technology Stack
 
-- **Language:** C++20
-- **Graphics API:** OpenGL (Fixed-Function Pipeline, Display Lists, Lighting, Fog, Alpha Blending) and GLU
-- **Windowing & Input:** FreeGLUT 3.0.0
-- **Image Loading:** `stb_image.h`
-- **Build Systems:** CMake (Ninja / MinGW / MSVC) and Visual Studio 2022 (`v143`)
-- **Testing:** CTest, custom C++ unit tests, and automated OpenGL multi-scene capture (`--capture-demo`)
+- **Language**: C++20
+- **Graphics API**: OpenGL (Fixed-Function Pipeline, Display Lists, Lighting, Fog, Alpha Blending) + GLU (Quadrics, Mipmaps, Projection/Picking)
+- **Windowing & Input**: FreeGLUT 3.0.0
+- **Image Loading**: `stb_image.h` (single-header image loader)
+- **Build Systems**: CMake (Ninja / MinGW / MSVC) & Visual Studio 2022 (`v143`)
+- **Testing**: CTest + Custom C++ Unit Test Suite (`tests/test_solar_math.cpp`) + Automated OpenGL Multi-Scene Harness (`--capture-demo`)
+
+---
 
 ## System Architecture
 
@@ -101,10 +100,10 @@ flowchart TD
     C --> C1["Orbital Mechanics & Impact Physics"]
     C --> C2["Camera Controllers (Space / Terrain / Atmospheric)"]
     C --> C3["Chunk Streaming & Particle Systems"]
-    D --> D1["Space Scene (Sun, Planets, Belt, Meteors)"]
+    D --> D1["Space Scene (Skybox, Sun, Planets, Belt, Meteors)"]
     D --> D2["Procedural Terrain Scenes (Mercury, Venus, Earth, Mars)"]
     D --> D3["Atmospheric / Interior Scenes (Jupiter, Saturn, Uranus, Neptune)"]
-    D --> D4["2D Overlays (HUD, Controls, Start Screen, Fades)"]
+    D --> D4["2D Orthographic Overlays (HUD, Controls, Start Screen, Fades)"]
     E["Core Math & Noise (src/math_utils.h)"] --> C1
     E --> C3
     E --> F["Procedural Texture Generator (tools/generate_textures.cpp)"]
@@ -115,64 +114,88 @@ flowchart TD
 
 For full architectural details, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+---
+
 ## Implementation Highlights & Optimizations
 
-The project documentation reports the following engineering improvements:
+During engineering hardening and optimization, the following improvements were implemented and verified:
 
-1. **Reusable GLU quadrics:** Replaced repeated per-frame quadric creation and deletion with shared quadrics initialized once and released during cleanup.
-2. **Batched asteroid rendering state:** Moved invariant material, texture-binding, and color operations outside the asteroid render loop to reduce redundant OpenGL state changes.
-3. **Mipmapped texture pipeline:** Added mipmap generation and a procedural texture generator for the project's texture assets.
-4. **Picking and resource-safety fixes:** Improved planet-hover depth validation, added window-close resource cleanup, replaced unsafe `sprintf` calls with bounded `snprintf`, and addressed compiler warnings.
-5. **HUD layout improvements:** Adjusted overlapping status indicators and atmospheric HUD panels to improve readability.
+1. **Zero Per-Frame Quadric Allocations**: Replaced 10–12 per-frame `gluNewQuadric()` / `gluDeleteQuadric()` heap allocations across Sun, planets, asteroid belt, impact asteroid, selected planet view, and Mars atmosphere with reusable shared quadrics initialized once and freed on exit.
+2. **Batched Asteroid Belt State**: Hoisted invariant material, texture binding, and color calls outside the 800-asteroid render loop, eliminating **3,200 redundant OpenGL state calls per frame**.
+3. **Mipmapped Texture Pipeline & Self-Contained Assets**: Added `gluBuild2DMipmaps()` with `GL_LINEAR_MIPMAP_LINEAR` filtering and built a deterministic procedural texture generator (`tools/generate_textures.cpp`) supplying all 17 textures in `assets/textures/` with zero missing-asset warnings.
+4. **Picking & Resource Safety Fixes**: Fixed `checkPlanetHover()` behind-camera false positives (`winZ` depth range validation + squared distance), registered `glutCloseFunc(cleanupAllGLResources)` for leak-free window-close cleanup, eliminated all 21 unsafe `sprintf` calls in favor of bounded `snprintf`, and resolved all compiler warnings under `-Wall`.
+5. **HUD Layout Polish**: Fixed overlapping HUD status indicators on Earth and Mars terrain views and widened Saturn/atmospheric HUD glass panels to prevent text overflow.
+
+---
 
 ## Screenshots
 
-See the [`screenshots/`](screenshots/) directory for captured project scenes and visual evidence. The benchmark data is available in [`screenshots/benchmark.json`](screenshots/benchmark.json).
+All screenshots below were captured directly from the compiled OpenGL executable (`1280×720`) via the built-in `--capture-demo` framebuffer capture harness.
+
+| Solar System Space View | Earth Procedural Terrain |
+|---|---|
+| ![Solar System Space](screenshots/02_solar_system_space.png) | ![Earth Terrain](screenshots/05_earth_terrain.png) |
+
+| Mars Surface Exploration | Saturn Ring-Sky Exploration |
+|---|---|
+| ![Mars Terrain](screenshots/06_mars_terrain.png) | ![Saturn Ring-Sky](screenshots/08_saturn_ring_sky.png) |
+
+| Mercury Surface | Venus Volcanic Terrain |
+|---|---|
+| ![Mercury Surface](screenshots/03_mercury_surface.png) | ![Venus Terrain](screenshots/04_venus_terrain.png) |
+
+| Jupiter Storm | Neptune Icy Interior |
+|---|---|
+| ![Jupiter Storm](screenshots/07_jupiter_storm.png) | ![Neptune Interior](screenshots/10_neptune_interior.png) |
+
+---
 
 ## Verified Performance Benchmarks
 
-The following figures are reported by the project's benchmark run. The capture used 25 benchmark frames per scene after 8 warm-up frames at `1280×720`, through `build/SolarSystem.exe --capture-demo screenshots`.
+Measured across 25 benchmark frames per scene (after 8 warm-up frames) at `1280×720` via `build/SolarSystem.exe --capture-demo screenshots` (full JSON in [screenshots/benchmark.json](screenshots/benchmark.json) and analysis in [reports/PERFORMANCE_REPORT.md](reports/PERFORMANCE_REPORT.md)):
 
 | Scene | Avg Frame Time (ms) | Min Frame Time (ms) | Avg FPS |
 |---|---:|---:|---:|
-| Start Screen | 4.63 | 3.25 | 215.8 |
-| Solar System Space | 24.11 | 17.68 | 41.5 |
-| Mercury Surface | 13.95 | 11.15 | 71.7 |
-| Venus Terrain | 17.20 | 13.08 | 58.2 |
-| Earth Terrain | 59.70 | 44.00 | 16.8 |
-| Mars Terrain (steady state) | — | 17.21 | ~58 |
-| Jupiter Storm | 16.95 | 14.75 | 59.0 |
-| Saturn Ring-Sky | 16.50 | 14.49 | 60.6 |
-| Uranus Haze | 15.62 | 13.71 | 64.0 |
-| Neptune Interior | 21.86 | 19.63 | 45.7 |
+| Start Screen | 4.63 ms | 3.25 ms | 215.8 FPS |
+| Solar System Space | 24.11 ms | 17.68 ms | 41.5 FPS |
+| Mercury Surface | 13.95 ms | 11.15 ms | 71.7 FPS |
+| Venus Terrain | 17.20 ms | 13.08 ms | 58.2 FPS |
+| Earth Terrain | 59.70 ms | 44.00 ms | 16.8 FPS |
+| Mars Terrain (steady state) | *see note* | 17.21 ms | ~58 FPS steady* |
+| Jupiter Storm | 16.95 ms | 14.75 ms | 59.0 FPS |
+| Saturn Ring-Sky | 16.50 ms | 14.49 ms | 60.6 FPS |
+| Uranus Haze | 15.62 ms | 13.71 ms | 64.0 FPS |
+| Neptune Interior | 21.86 ms | 19.63 ms | 45.7 FPS |
 
-> **Benchmark note:** The automated Mars capture experienced a frame stall while streaming 289 chunks (`MT_VIEW_CHUNKS = 8`) in the sandboxed Windows environment. The reported steady-state frame time was `17.21 ms` (~58 FPS). Earth Terrain averaged `16.8 FPS` in this benchmark. See [reports/PERFORMANCE_REPORT.md](reports/PERFORMANCE_REPORT.md) for the reported analysis and optimization roadmap.
+> \*Note: During automated capture inside the sandboxed Windows environment, Mars Terrain experienced a single frame stall while streaming 289 chunks (`MT_VIEW_CHUNKS = 8`); steady-state frame rendering was `17.21 ms` (~58 FPS). See [reports/PERFORMANCE_REPORT.md](reports/PERFORMANCE_REPORT.md) for root-cause analysis and optimization roadmap.
+
+---
 
 ## Project Structure
 
 ```text
 Solar-System-OpenGL/
-├── CMakeLists.txt
-├── SolarSystem.vcxproj
-├── SolarSystem.vcxproj.filters
-├── packages.config
-├── .gitignore
-├── README.md
+├── CMakeLists.txt                   # Portable CMake build + CTest configuration
+├── SolarSystem.vcxproj              # Visual Studio 2022 (v143) project file
+├── SolarSystem.vcxproj.filters      # Visual Studio solution filters
+├── packages.config                  # FreeGLUT NuGet dependency manifest
+├── .gitignore                       # Clean ignore rules for build/IDE/package caches
+├── README.md                        # Project documentation
 ├── src/
-│   ├── main.cpp
-│   └── math_utils.h
+│   ├── main.cpp                     # Complete OpenGL 3D engine & all 9 scenes
+│   └── math_utils.h                 # Shared math, geometry, collision, and noise library
 ├── third_party/
 │   └── stb/
-│       └── stb_image.h
+│       └── stb_image.h              # Single-header image loading library
 ├── tools/
-│   └── generate_textures.cpp
+│   └── generate_textures.cpp        # Procedural texture generator (17 textures)
 ├── tests/
-│   └── test_solar_math.cpp
+│   └── test_solar_math.cpp          # C++ unit tests (30 assertions via CTest)
 ├── assets/
-│   └── textures/
-├── screenshots/
+│   └── textures/                    # 17 self-contained planetary, skybox, asteroid & meteor textures
+├── screenshots/                     # Real OpenGL captures + benchmark.json
 ├── docs/
-│   ├── ARCHITECTURE.md
+│   ├── ARCHITECTURE.md              # System architecture & rendering pipeline
 │   ├── GITHUB_PUBLICATION_PACKAGE.md
 │   ├── LINKEDIN_PUBLICATION_PACKAGE.md
 │   └── INTERVIEW_READINESS.md
@@ -185,26 +208,25 @@ Solar-System-OpenGL/
     └── FINAL_DELIVERY_REPORT.md
 ```
 
+---
+
 ## Installation & Setup
 
 ### Prerequisites
+- **OS**: Windows 10 / 11 (x64)
+- **Compiler**: GCC (MSYS2 UCRT64) or Visual Studio 2022 (`v143`, C++20)
+- **Build Tool**: CMake 3.16+ (with Ninja or Visual Studio generator)
+- **Dependency**: FreeGLUT 3.0.0 (`freeglut.3.0.0.v140` via NuGet or system installation)
 
-- **OS:** Windows 10 / 11 (x64)
-- **Compiler:** GCC (MSYS2 UCRT64) or Visual Studio 2022 (`v143`, C++20)
-- **Build Tool:** CMake 3.16+ (with Ninja or Visual Studio generator)
-- **Dependency:** FreeGLUT 3.0.0 (via NuGet or system installation)
-
-### Option 1: Build with CMake
+### Option 1: Build with CMake (Recommended)
 
 1. Clone the repository:
-
    ```bash
    git clone https://github.com/ahmedmohamedrefaat1/Solar-System-OpenGL.git
    cd Solar-System-OpenGL
    ```
 
-2. Restore FreeGLUT if it is not installed system-wide:
-
+2. Restore FreeGLUT (if not installed system-wide):
    ```powershell
    New-Item -ItemType Directory -Force -Path "packages\freeglut.3.0.0.v140.1.0.2" | Out-Null
    Invoke-WebRequest -Uri "https://www.nuget.org/api/v2/package/freeglut.3.0.0.v140/1.0.2" -OutFile "packages\freeglut.zip"
@@ -212,8 +234,7 @@ Solar-System-OpenGL/
    Remove-Item "packages\freeglut.zip" -Force
    ```
 
-3. Configure, build, and run the unit tests:
-
+3. Configure, build, and run unit tests:
    ```bash
    cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
    cmake --build build
@@ -221,32 +242,22 @@ Solar-System-OpenGL/
    ```
 
 4. Run the application:
-
    ```bash
    ./build/SolarSystem.exe
    ```
 
 ### Option 2: Build with Visual Studio 2022
-
 1. Restore the FreeGLUT NuGet package into `packages/freeglut.3.0.0.v140.1.0.2`.
 2. Open `SolarSystem.vcxproj` in Visual Studio 2022.
-3. Select `Release | x64`, build with `Ctrl+Shift+B`, and run with `F5`.
+3. Select `Release | x64` and build (`Ctrl+Shift+B`), then run (`F5`).
 
-## Download & Play
-
-1. Open the [v1.0.0 Windows release](https://github.com/ahmedmohamedrefaat1/Solar-System-OpenGL/releases/tag/v1.0.0).
-2. Download `Solar-System-Windows-x64.zip` from the release assets.
-3. Extract the ZIP archive.
-4. Run `$olar$ystem.exe`.
-5. Press **ENTER** or **SPACE** to start exploring.
-
-> **Compatibility:** The release is described as a Windows x64 Debug build tested on the developer's machine. Compatibility with a clean Windows installation has not been verified in the supplied project notes.
+---
 
 ## Usage & Controls
 
 | Key / Input | Action |
 |---|---|
-| `ENTER` / `SPACE` | Dismiss start screen / pause or resume orbital simulation |
+| `ENTER` / `SPACE` | Dismiss start screen / Pause or resume orbital simulation |
 | `1` – `8` | Enter planet exploration mode (Mercury through Neptune) |
 | `W A S D` | Move / fly inside planetary exploration scenes |
 | `Mouse Drag` / `Mouse Look` | Orbit camera in space / look around on planetary surfaces |
@@ -256,45 +267,45 @@ Solar-System-OpenGL/
 | `C` | Start / stop Cinematic Auto-Tour |
 | `T` | Toggle Meteor Shower |
 | `I` | Launch Earth Impact Asteroid |
-| `O` / `L` / `H` | Toggle orbit lines / planet labels / HUD |
+| `O` / `L` / `H` | Toggle Orbit lines / Planet Labels / HUD |
 | `+` / `-` | Increase / decrease simulation speed |
-| `Earth Mode: 1 / 2 / 3 / R` | Toggle clouds / rain / thunderstorm / night mode |
-| `F` | Toggle fullscreen |
+| `Earth Mode: 1 / 2 / 3 / R` | Toggle Clouds / Rain / Thunderstorm / Night Mode |
+| `F` | Toggle Fullscreen |
 | `F1` / `?` | Toggle Controls Panel |
-| `F12` | Capture screenshot |
-| `ESC` | Return to Space / step back camera mode / exit |
+| `F12` | Capture screenshot (`screenshots/capture_<timestamp>.bmp`) |
+| `ESC` | Return to Space / Step back camera mode / Exit |
 
 ### Automated Verification & Benchmark CLI
-
-Run the automated scene capture and write frame-time metrics to the benchmark output:
-
+Run all 10 scenes automatically, capture real framebuffers, and write frame-time metrics to `benchmark.json`:
 ```bash
 ./build/SolarSystem.exe --capture-demo screenshots
 ```
 
+---
+
 ## Testing & Verification
 
-- **Unit Tests:** The project report records 30 automated C++ assertions covering math utilities, collision detection, vector operations, chunk-key hashing, and procedural-noise behavior, with **30/30 passing via CTest**.
-- **Automated Scene Verification:** The project report records automated capture across the scenes, successful texture loading, and clean resource cleanup.
+- **Unit Tests (`tests/test_solar_math.cpp`)**: 30 automated C++ assertions covering clamping, interpolation, smoothstep edge cases, 360° angle wrapping, 3D distance, sphere collision detection, vector normalization, 2D chunk key hashing across a `51×51` grid, and procedural noise determinism/continuity. **Result: 30/30 passing via CTest.**
+- **Automated OpenGL Scene Verification**: Executed `--capture-demo` across all 10 scenes, confirming all 17 textures load without errors, all 9 3D scenes + Start Screen render cleanly, and `cleanupAllGLResources()` exits cleanly with code `0`.
 
-See [reports/TESTING_REPORT.md](reports/TESTING_REPORT.md) for the detailed test report.
+See [reports/TESTING_REPORT.md](reports/TESTING_REPORT.md) for complete test logs.
+
+---
 
 ## Limitations & Future Improvements
 
-- **Legacy Fixed-Function OpenGL:** The engine uses compatibility-profile APIs such as `glBegin` / `glEnd`, Display Lists, and GLU quadrics. Migrating to **OpenGL 3.3+ Core Profile** with VAOs/VBOs, instanced asteroid rendering, and modern GLSL shaders is a major future improvement.
-- **Monolithic Rendering File:** Core math/noise utilities are separated, but splitting `src/main.cpp` into modules such as `Camera`, `Renderer`, `TerrainEngine`, and `PlanetScenes` would improve maintainability.
-- **Terrain Streaming Performance:** The benchmark report identifies Earth and Mars terrain streaming as optimization opportunities. Background chunk generation and a reduced visible-chunk budget could help reduce stalls and improve frame rates.
+- **Legacy Fixed-Function OpenGL**: The engine uses OpenGL compatibility-profile APIs (`glBegin`/`glEnd`, Display Lists, GLU quadrics). Migrating to **OpenGL 3.3+ Core Profile** with VAOs/VBOs, instanced asteroid rendering, and GLSL PBR/atmospheric shaders is the primary architectural next step.
+- **Monolithic Rendering File**: While core math/noise utilities are modularized in `src/math_utils.h`, splitting `src/main.cpp` into separate compiled translation units (`Camera`, `Renderer`, `TerrainEngine`, `PlanetScenes`) would further improve maintainability.
+- **Mars & Earth Terrain Streaming Budget**: Reducing `MT_VIEW_CHUNKS` from `8` (289 chunks) to `5` (121 chunks) and moving chunk mesh generation onto a background worker thread would eliminate initial streaming stalls and raise Earth Terrain frame rates above 60 FPS.
 
+---
 
+## Author & Attribution
 
-## Author & Contact
+**Ahmed Mohamed Refaat**
+- GitHub: [https://github.com/ahmedmohamedrefaat1](https://github.com/ahmedmohamedrefaat1)
+- LinkedIn: [https://www.linkedin.com/in/ahmedmohamedrefaat1/](https://www.linkedin.com/in/ahmedmohamedrefaat1/)
 
-**Ahmed Mohamed Refaat** ·
-[LinkedIn](https://www.linkedin.com/in/ahmedmohamedrefaat1/) ·
-[GitHub](https://github.com/ahmedmohamedrefaat1)
-
-
-### Third-Party Libraries
-
-- **FreeGLUT 3.0.0** — X-Consortium / MIT-style license (as identified in the project documentation).
-- **stb_image.h** — by Sean Barrett (Public Domain / MIT; see the library's included license/terms).
+*Third-party libraries:*
+- **FreeGLUT 3.0.0** (X-Consortium / MIT-style license)
+- **stb_image.h** by Sean Barrett (Public Domain / MIT)

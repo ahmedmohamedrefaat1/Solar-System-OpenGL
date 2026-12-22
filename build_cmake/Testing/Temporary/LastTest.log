@@ -1,0 +1,19 @@
+Start testing: Dec 22 21:31 Egypt Standard Time
+----------------------------------------------------------
+1/1 Testing: SolarMathUnitTests
+1/1 Test: SolarMathUnitTests
+Command: "D:/Downloads/Solar-System-OpenGL-main/Solar-System-OpenGL-main/build_cmake/test_solar_math.exe"
+Directory: D:/Downloads/Solar-System-OpenGL-main/Solar-System-OpenGL-main/build_cmake
+"SolarMathUnitTests" start time: Dec 22 21:31 Egypt Standard Time
+Output:
+----------------------------------------------------------
+SolarMathUnitTests: 30 passed, 0 failed
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"SolarMathUnitTests" end time: Dec 22 21:31 Egypt Standard Time
+"SolarMathUnitTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 22 21:31 Egypt Standard Time

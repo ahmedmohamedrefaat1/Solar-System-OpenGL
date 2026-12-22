@@ -1,0 +1,15 @@
+{
+  "resolution": "1280x720",
+  "scenes": [
+    {"scene": "01_start_screen", "frames": 25, "avg_ms": 4.63326, "min_ms": 3.248, "max_ms": 6.9095, "fps": 215.831},
+    {"scene": "02_solar_system_space", "frames": 25, "avg_ms": 24.1089, "min_ms": 17.6792, "max_ms": 40.3395, "fps": 41.4784},
+    {"scene": "03_mercury_surface", "frames": 25, "avg_ms": 13.9482, "min_ms": 11.1514, "max_ms": 23.6041, "fps": 71.6937},
+    {"scene": "04_venus_terrain", "frames": 25, "avg_ms": 17.1959, "min_ms": 13.0798, "max_ms": 43.7243, "fps": 58.1534},
+    {"scene": "05_earth_terrain", "frames": 25, "avg_ms": 59.6997, "min_ms": 43.9972, "max_ms": 226.311, "fps": 16.7505},
+    {"scene": "06_mars_terrain", "frames": 25, "avg_ms": 13516.1, "min_ms": 17.2074, "max_ms": 337430, "fps": 0.073986},
+    {"scene": "07_jupiter_storm", "frames": 25, "avg_ms": 16.9467, "min_ms": 14.747, "max_ms": 23.8545, "fps": 59.0085},
+    {"scene": "08_saturn_ring_sky", "frames": 25, "avg_ms": 16.5002, "min_ms": 14.4945, "max_ms": 20.5422, "fps": 60.6054},
+    {"scene": "09_uranus_haze", "frames": 25, "avg_ms": 15.6183, "min_ms": 13.7135, "max_ms": 19.1841, "fps": 64.0274},
+    {"scene": "10_neptune_interior", "frames": 25, "avg_ms": 21.8607, "min_ms": 19.6334, "max_ms": 24.491, "fps": 45.7442}
+  ]
+}

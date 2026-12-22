@@ -1,0 +1,6 @@
+D:/Downloads/Solar-System-OpenGL-main/Solar-System-OpenGL-main/build_cmake/CMakeFiles/SolarSystem.dir
+D:/Downloads/Solar-System-OpenGL-main/Solar-System-OpenGL-main/build_cmake/CMakeFiles/generate_textures.dir
+D:/Downloads/Solar-System-OpenGL-main/Solar-System-OpenGL-main/build_cmake/CMakeFiles/test_solar_math.dir
+D:/Downloads/Solar-System-OpenGL-main/Solar-System-OpenGL-main/build_cmake/CMakeFiles/test.dir
+D:/Downloads/Solar-System-OpenGL-main/Solar-System-OpenGL-main/build_cmake/CMakeFiles/edit_cache.dir
+D:/Downloads/Solar-System-OpenGL-main/Solar-System-OpenGL-main/build_cmake/CMakeFiles/rebuild_cache.dir
